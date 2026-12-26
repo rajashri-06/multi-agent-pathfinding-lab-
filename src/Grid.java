@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 public class Grid {
     private final int rows;
     private final int cols;
@@ -37,6 +39,21 @@ public class Grid {
         for(int r=0; r<rows; r++){
             for(int c=0; c<cols; c++){
                 System.out.print(cells[r][c].toChar()+" ");
+            }
+            System.out.println();
+        }
+    }
+    public void printWithPath(List<Vector2D> path, Vector2D start, Vector2D goal){
+        Set<Vector2D> pathSet = new HashSet<>(path);
+        for(int r=0; r<rows; r++){
+            for(int c=0; c<cols; c++){
+                Vector2D pos = new Vector2D(r, c);
+                if(pos.equals(start)) System.out.print("S ");
+                else if(pos.equals(goal)) System.out.print("G ");
+                else if(pathSet.contains(pos)) System.out.print("* ");
+                else{
+                    System.out.print(cells[r][c].toChar()+" ");
+                }
             }
             System.out.println();
         }
