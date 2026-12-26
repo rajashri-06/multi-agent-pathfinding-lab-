@@ -9,11 +9,17 @@ public class Main {
         System.out.println(start.manhattanDistance(goal));
         System.out.println(start.euclideanDistance(goal));
         System.out.println(grid.getNeighbours(start));
-        BFSPathFinder bfs = new BFSPathFinder();
-        List<Vector2D> path = bfs.findPath(grid, start, goal);
-        grid.printWithPath(path, start, goal);
-        System.out.println(path);
-        System.out.println("Path length (steps): "+(path.isEmpty()?0:path.size()-1));
-        System.out.println("Nodes expanded: "+bfs.getNodesExpanded());
+        
+        Pathfinder[] algos = {new BFSPathFinder(), new AStarPathFinder()};
+        for(Pathfinder algo : algos){
+            List<Vector2D> path = algo.findPath(grid, start, goal);
+            System.out.println("Algorithm: "+algo.getName());
+            grid.printWithPath(path, start, goal);
+            System.out.println("Path: "+path);
+            System.out.println("Path length(steps): "+(path.isEmpty() ? 0:path.size()-1));
+            System.out.println("Nodes expanded: "+algo.getNodesExpanded());
+            System.out.println();
+        }
+
     }
 }

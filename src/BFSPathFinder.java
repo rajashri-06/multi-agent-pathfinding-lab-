@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class BFSPathFinder {
+public class BFSPathFinder implements Pathfinder{
     private int nodesExpanded;
     public int getNodesExpanded(){
         return nodesExpanded;
@@ -37,5 +37,8 @@ public class BFSPathFinder {
         }
         Collections.reverse(path);
         return path;
-    }    
+    }  
+    public String getName(){
+        return "BFS";
+    }  
 }
